@@ -26,7 +26,11 @@ other defaults: who speaks, in which language, from which source.
 `narration.txt`, one sentence per line, written to be heard:
 
 - Short sentences, one idea each; the words on screen are a subset of the words spoken, never a different text.
-- Numbers as the viewer should hear them; write `4%` or `four percent`, not a range the voice will garble.
+- Numbers as the viewer should hear them; write `4%` or `four percent`, not a range the voice will garble. Decimals
+  and years are where Kokoro slips: write a decimal out the way it is said ("27.3 days" → "twenty-seven point three
+  days", "4.6 m" → "four point six million") and a year as words when it misreads it ("2066" → "twenty sixty-six",
+  "2040" → "twenty forty"; `--check` tells you). The screen keeps the figure (`27.3`), the narration the words; `mo
+  scene fit` and the cues match on the words, so put the figure on screen from a slot, not from the narration.
 - A line `[pause 5]` holds five seconds of silence after the sentence before it: thinking time for a quiz, a beat
   before a reveal. It is not spoken and not captioned.
 - A line `[at 12.5]` starts the next sentence at 12.5 s: for a film already cut to the music (a walkthrough, a
@@ -36,11 +40,28 @@ other defaults: who speaks, in which language, from which source.
   `--speed` slows any voice, keeping its pitch: 0.8 for a class (about 148 words a minute with breaths between steps), 0.85 for a dense explanation (about 150), 0.68 for a young child (about 120 words
   a minute). Never stretch the WAV afterwards, or the word cues drift. A lesson with three worked steps and a 5-second quiz pause runs 75–90 s: say so rather than rush.
 - A voice reads one sentence much faster than the next (a long one fastest), so an average can hide a rushed page.
-  `--max-wpm 140` (or the ceiling your director gives) measures each sentence as it is made and reads any over the
-  ceiling again, slower, pitch kept (a sentence under six words is left as read, and none is slowed by more than a fifth: short lines are
-  quick by nature, and the film's pace is what `mo qa` checks; a `[max-wpm N]` line goes as slow as it takes); a line `[max-wpm 95]` sets a lower ceiling for the sentences after it (the last
-  line of a bedtime story), `[speed 0.6]` a speed. A sentence it still warns about reads better broken at a comma onto
-  its own line.
+  `--max-wpm 160` (or the ceiling your director gives) measures each sentence as it is made and reads any over the
+  ceiling again, slower, pitch kept — timed as `mo qa --pace` times the film, its words over its speech plus the pause after
+  it, and slowed by a fifth at most (a short line too: timed first word to last alone, short lines were slowed to 0.66–0.8 and
+  whole films ended at 130–135 wpm, under the 140–160 qa asks); a `[max-wpm N]` line is timed first word to last and goes as
+  slow as it takes (read slower, then slowed to 0.8, then a short breath between its words). Give `--max-wpm` the top of
+  the qa range (`--max-wpm 160` for `mo qa --pace 140-160`). A line `[max-wpm 95]` sets a lower ceiling for the
+  next line only (the sentences on the line after it: the last line of a bedtime story, one dense line); put it again
+  before each line that needs it. The film-wide ceiling is `mo voice --max-wpm N`, never a `[max-wpm]` line at the top
+  (that slows only the first line): a director that gives a ceiling for the whole film means `--max-wpm`, and a
+  `[max-wpm]` line only where one line must go slower still. `[speed 0.6]` sets a speed that holds until the next `[speed]`. A sentence it still
+  warns about reads better broken at a comma onto its own line. `--max-wpm` is a safety net, not a pace: it slows a
+  sentence by at most a fifth, and the `pace` line after the take names every sentence it left over the ceiling —
+  put `[max-wpm N]` before each of those lines (or shorten them) and record again.
+- **The word budget, before recording.** Words that fit = (length − about 4 s for the first beat and the close's hold)
+  × words a minute ÷ 60: at 150 wpm a 30 s film holds about 65 words, 60 s about 140; at a child's 95 wpm 60 s holds
+  about 85. Count the script against the asked length before the first take. `mo voice … --length <seconds>` prints
+  the line after each take (`budget  60 s asked: the words end at 60.0 s + the close's 4 s ≈ 64.0 s at 96 wpm (98
+  words; 60 s holds ≈ 89) — 9 words over`), measured at the pace this voice actually read. The verdict is the
+  projected length (last word + the close's hold, a kit film's close part, else 1.5 s) against the ask, 3 % (at least
+  1 s) either way: two takes that run as long get the same verdict. The first `--length` is remembered (`.mo/length`)
+  for later takes; without one it measures against the root's `data-duration` — which `mo scene fit` and `--fit` move
+  to the last take's length, so it then always "fits": pass `--length` once.
 - Never speed a voice up to fit a length. When the words do not fit, cut words (a detail can stay on screen without
   being said) or run a little long and say so in the delivery note.
 - Names and hard words are where a synthetic voice slips: every name the film says (people, places, the company) and
@@ -54,8 +75,11 @@ A word whisper hears that the script does not have ("he was on the point of drow
 sound in the voice until a listener says otherwise: cut that sentence out alone, transcribe it again, and re-voice it
 (join the line to the one before, or read it a little faster); never call it a transcript error in the note.
 
-`mo voice film --text narration.txt --voice … --fit --check` writes the cues and the captions (`out/*.srt`), levels
-the synthetic voice to −16 LUFS (`--lufs -14` for a feed short, where Instagram and TikTok normalise), and with `--check` hears every sentence back with whisper (`brew install whisper-cpp`)
+`mo voice film --text narration.txt --voice … --fit --check` writes the cues and the captions (`out/<film>-v<n>.srt`,
+named for the next render, so the captions and the video share a number however many takes you voice), levels
+the synthetic voice to the film type's one target (sound.md, Levels): −16 LUFS for a narrated film, −14 for a tall
+feed short (where Instagram and TikTok normalise), or the level `MO.music({ lufs })` sets — `--lufs` overrides it for
+one run; `mo qa` and `mo review` judge the MP4 against the same target. With `--check` hears every sentence back with whisper (`brew install whisper-cpp`)
 and lists the ones a listener would not catch: rephrase those or change the voice. Always check a language you
 cannot hear yourself. Then time the film from the words, not from bars:
 
@@ -82,10 +106,10 @@ write('#working', C('Five') - 0.1);     // working appears as it is said
   for), the hold after the last word, a blank frame mid-film and a picture with nothing new for 12 s under the voice.
   Every ✗ is fixed before delivery: fewer or plainer words, `--max-wpm`, `[pause 0.6]` before a new scene.
 - Re-run `mo sound film` after the voice: the score's marks follow the scene labels, and the music is ducked under
-  every word and carved around 2 kHz, about 12 LU under the voice.
+  every word and carved around 2 kHz, 12 LU under the voice by default (`MO.music({ bed: -9 })` raises it, sound.md).
 
 ## Sound with a voice
 
 - Music is a bed: quiet, few notes, no melody fighting the words; or none.
 - Effects mark moments the voice leaves room for: a tick under a countdown, one soft hit on a reveal.
-- Check the mix: `ffmpeg -i out/film.mp4 -af ebur128 -f null -` near −16 LUFS integrated (about −14 for a feed short); no word masked.
+- Check the mix: `mo qa out/film.mp4` prints the loudness against the film's target (−16 ± 2 narrated, −14 ± 2 for a tall feed short or a level the film sets); no word masked.

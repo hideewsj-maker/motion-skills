@@ -24,7 +24,13 @@ Declare them on `<html data-composition-variables='[…]'>`. Types: `string`, `n
 - `MO.vars()` once while building the timeline, for data, timing and logic (`window.__hyperframes.getVariables()` in older films still works).
 - `data-mo-var="title"` on a container whose text a script builds (per-letter animation), so the studio can edit it in place on a double-click.
 
-The studio and `mo set key=value` change only each variable's `default` value — every other byte stays as written. Good candidates: titles, numbers, colors, hold durations, data arrays (a string holding JSON). If a user might want to change it without you, make it a variable.
+**A text slot has a budget.** Every variable a viewer reads (a hook, a label, a feature line, a call to action) has a
+length limit, in words or characters, set by the look (its slot table or the limits its workflow states) or, in a
+film directed from nothing, by the treatment. Count each filled slot before building (`node -e
+'console.log([...process.argv[1]].length)' "<text>"`, or words with `wc -w`); a slot over its budget is rewritten
+shorter from its source, never set smaller or squeezed to fit. In Chinese, Japanese or Korean the budget in characters is about half the Latin one.
+
+The studio and `mo set key=value` change only each variable's `default` value — every other byte stays as written. A multi-line variable (a list slot, one item a line) takes `\n` for a line break from the shell: `mo set postmortem.rows='Paged on-call\nPosted to #inc'`. Good candidates: titles, numbers, colors, hold durations, data arrays (a string holding JSON). If a user might want to change it without you, make it a variable.
 
 ## 2. `data-mo-id` names what people can point at
 
@@ -52,7 +58,11 @@ One paused timeline at `window.__timelines[<composition-id>]`. Without `data-dur
 - `MO.region(id, box(t), label)` — pickable canvas regions.
 - `MO.cue('word', nth?, 'start'|'end')` — when a narration word is spoken (from `mo voice`); motion anchored to words follows a new recording automatically.
 - `MO.vars()` — the variables.
-- `MO.sfx(name, at, opts)` — a sound effect at `at` (returns `at`); `MO.music({ product, drop, ending, marks, bpm })` — a built-in direction, or `<script type="text/vnd.abc" id="mo-score">` — your own score, its `!mark:name!`s landing on `scene:name`; `MO.beat(n)` — n beats in seconds. `mo sound` synthesizes them into `assets/sound.wav` + `<audio id="mo-sound">` ([sound.md](sound.md)).
+- `MO.sfx(name, at, opts)` — a sound effect at `at` ≥ 0 (returns `at`; a negative time stops the page); `MO.music({ product, drop, ending, marks, bpm })` — a built-in direction, or `<script type="text/vnd.abc" id="mo-score">` — your own score, its `!mark:name!`s landing on `scene:name`; `MO.beat(n)` — n beats in seconds. `mo sound` synthesizes them into `assets/sound.wav` + `<audio id="mo-sound">` ([sound.md](sound.md)).
+
+A source or credit line carries `data-small-print`, so `mo check` holds it to the small-print size. What a canvas draws
+`mo check` cannot measure (its empty-band and subject-small lines are then a reason to look at the still), and its words
+must also be in the markup or a variable.
 
 ## The comment loop
 

@@ -3,7 +3,7 @@
 Made to be watched muted on a phone, in a feed, by someone about to scroll away.
 
 - **The frame:** 1080×1920 (`data-width="1080" data-height="1920"` on the root). Keep text inside the safe area:
-  140 px from the top, 420 px from the bottom (the platform's caption and buttons), 64 px from the sides.
+  between y 250 and y 1450, and clear of the right-hand 130 px (the app's bars, caption and buttons cover the rest); 64 px from the left.
 - **The first second decides.** Frame one already shows the point or a question in large type, fully readable,
   with a hit in the first 0.3 s; no logo first, no blank screen while something types in.
 - **Captions are the film.** With a script, every word appears on screen in sync with the beat (word by word or

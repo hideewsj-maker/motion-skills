@@ -28,7 +28,7 @@ scrolling backgrounds, counters that represent a rate. Not for entrances.
 direction 0.1–0.15 s before the action. `tl.to(el, { x: -8, duration: .12, ease: 'power2.in' }, t - .12).to(el, { x: 600, duration: .5, ease: 'expo.out' }, t)`.
 
 **Stagger.** Says: *these are many, and they are a set*. Lists, grids, letters. 30–60 ms between
-items for UI, 15–25 ms for letters. Stagger from the point of cause (`from: 'center'`, or from the
+items for UI, about 90 ms between words when a line arrives word by word, 15–25 ms for letters. Stagger from the point of cause (`from: 'center'`, or from the
 click). Breaks when: a 12-item stagger takes longer than the beat it belongs to.
 
 **Hold.** Says: *this matters; read it*. A hold is a decision: something just landed, or text must

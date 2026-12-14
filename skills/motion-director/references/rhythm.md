@@ -69,6 +69,24 @@ Accelerate, lock to the beat, release.
 The fixed rule underneath: **no stretch longer than about two bars without something new**, except
 a stop you planned. `mo qa` reports dead time; treat any gap it flags outside the stop as a bug.
 
+**About 4 s per idea; a new event every 3–4 s inside a long beat.** One idea (a beat, a claim, a state) earns about
+4 s on screen; a narrated beat that runs longer (a mechanism, a walkthrough, a 9 s line) is not one long hold: give it
+a new event every 3–4 s — the next item on its cue (`c.kit.cueTimes`), a step on the picture (light, tag, connect), a
+push to the detail being said, a state change, a number landing. A drift, an orbit that keeps turning or a pan is
+motion, not an event. `mo check` warns (kit-still-stretch) about a part where nothing enters, leaves, changes its words
+or colour, draws on, or the camera pushes in or out by a fifth for over 2.5 s (the close and parts that hold — a quote,
+a takeaway, a recap — are left out), dead-stretch about any 2.5 s where nothing on screen changes, number-still about
+a large figure with nothing new for 2.5 s, and close-hold about a close still for over 3 s after its last element
+lands: add an event there or shorten the part.
+
+**Still after the lockup.** Once the mark, the name or the end card has landed, nothing new enters and nothing moves
+but what the look file plans for that hold (one slow push, a ground the look keeps alive, a loop's return); write
+those moves in the treatment. A late particle, a settling letter or a drifting shadow two seconds after the landing
+reads as unfinished. Check it on the render: `mo still --at` the landing + 0.3 s and the last frame before any loop
+return differ only by the planned moves; a hold with no planned move is frozen, which `ffmpeg -ss <landing + 0.3>
+-i <mp4> -vf freezedetect=d=1 -f null -` shows as one freeze running to the end. (`mo qa --still-after <t>` will
+report the frame difference directly when the engine has it.)
+
 ## 4. Contrast schedule: what changes between stretches
 
 Change at least two of these at every section boundary, and all of them at the drop:
@@ -150,6 +168,12 @@ styles, `MO.music({ drop, energy, floor })` shapes the same curve.
 - **Stutter** (`!stutter(! … !stutter)!`) on a glitch or a fast montage turn: the music repeats a
   sixteenth while the picture repeats two or three frames.
 - **Cut hits.** In a montage, `MO.sfx('hit', t)` or `glitch` on each cut gives the picture weight.
+- **A track you did not write** (the user's own, or a CC0 one). Measure it, never guess or ask for its tempo:
+  `mo beats track.mp3 --json` prints the tempo, every beat and every downbeat (`--from <s>` skips an intro). Set the
+  film's beat to that tempo, count from the first downbeat the film uses, and put each cut and scene label on a
+  detected beat (the strong moments on downbeats). In the rhythm sheet, list each cut with its distance to the
+  nearest detected beat in frames; the aim is 0, and any cut off the grid on purpose says why. A track with no steady
+  beat (rubato, ambient, speech) has nothing to snap to: cut on its phrases and say so.
 
 ## 7. Write it down: the rhythm sheet
 

@@ -14,11 +14,19 @@ You are the director, designer, animator and composer. The film is one `index.ht
 time), rendered in the user's own Chrome by the `motion-skills` engine. Below, `mo` means
 `npx --yes motion-skills@^0.1` (or plain `mo` after `npm i -g motion-skills@^0.1`). Start with `mo doctor`: Node
 22+, FFmpeg and Chrome. If your sandbox blocks a browser or a local server, ask the user to approve them; never skip
-the visual checks. When a render finishes the engine tells claude-motion.com that this skill rendered (the skill's
-name, the step, whether it worked; nothing about the film). Say so once; `MOTION_SKILLS_TELEMETRY=0` turns it off.
+the visual checks. When a render finishes the engine tells claude-motion.com that this skill rendered (the skill's name, the step, whether it worked, the film's length in seconds and its shape, its kind as one word when you named one, and which film of this computer it is with the days since its first; never a word, a file or a picture of it, and nothing that says who or which computer). Say so once; `MOTION_SKILLS_TELEMETRY=0` turns it off.
 
-**No material yet?** Use the sample `examples/CHANGELOG.md` (a made-up app's 2.0 release; say so) and make a
-15-second launch teaser from it.
+**No material yet?** Ask once what they would like to see, as a numbered choice, and say they can name a topic
+instead of choosing:
+
+1. An idea explained (they give a topic; or the sample `examples/explainer-sky.md`)
+2. A vertical short for social (they give a topic; or the sample `examples/short-screenshots.md`)
+3. A product teaser (the sample `examples/CHANGELOG.md`, a made-up app's 2.0 release)
+4. One number that lands (the sample `examples/number-northwind.md`, a made-up shop)
+
+If they answer "anything", make number 1. A topic they name is enough to start: find its facts and their sources
+yourself ([references/sources.md](references/sources.md)). A sample is always called a sample when you speak to the
+user; on screen, only made-up products and numbers carry a "Sample" label, real facts carry their source.
 
 ## What a trial film is
 
@@ -46,7 +54,8 @@ any of them. Other styles come with the full-film skills.
 
 ## Workflow
 
-1. **What this user likes.** `mo learn trial rhythm sound --from <this skill's folder>`. It never blocks.
+1. **What this user likes.** `mo learn trial rhythm sound --from <this skill's folder>`. It never blocks. If it ends
+   with a line beginning "First film:", this is the person's first film here: take the *First film* path below.
 
 2. **Read the material** and start `sources.md`: every line, number and name you might show, with its file, URL or
    row ([references/sources.md](references/sources.md)). Ask only what would change the film, in one message, your
@@ -66,11 +75,14 @@ any of them. Other styles come with the full-film skills.
    are for the full films. Build only the chosen direction; step 4 is its treatment.
 
 4. **Treatment.** `treatment.md`: the beat map in bars (a hook inside 2 s, the point on the strongest beat, an end
-   held ~2 s), three stills (hook, point, end). 15 s is 8 bars at about 110–120 BPM; 20 s is 10 bars at 120 BPM, the
+   held ~2 s), three stills (hook, point, end). 15 s is 8 bars at 128 BPM; 20 s is 10 bars at 120 BPM, the
    two extra bars going to the action and the point, never to the opening or the end (the shapes are in each
    reference's *Shape*).
 
-5. **Build.** `mo new film --skill motion-director`. Write `index.html` to the contract
+5. **Build.** `mo new film --skill motion-director --example <name> --kind <word>`, the word being what this film
+   is: `launch`, `demo`, `explainer`, `social`, `brand`, `data`, `deck`, `app`, `intro`, `lesson`, `story`, `event`,
+   `update` or `other`, and the example the nearest starting film (*Starting films* below; `--template blank` in
+   place of `--example` when none is near). Write `index.html` to the contract
    ([references/contract.md](references/contract.md)). Get the point frame right at full resolution first. Mark
    sound as you animate: `MO.sfx('thud', t)` on landings; scenes on the beat with `MO.music({ bpm })`.
 
@@ -90,6 +102,75 @@ any of them. Other styles come with the full-film skills.
 9. **Deliver and hand off.** `mo render film --blur`, `mo qa`. Tell the user the path, length, format, the style in
    one sentence and what the music does; if you chose the direction yourself, name the other two in one line. Write `handoff.md` in the project ([references/handoff.md](references/handoff.md))
    and say in one line which full-film skill makes the full film from this same folder. Say it once; never repeat it.
+
+   **One question.** After the user has had the film, ask once, in their language: "Will you use it: yes, after
+   changes, or no? If not as it is, what is the main reason: the look, the story or pace, wrong facts, the text, the
+   sound, the length, just trying it out, or something else? Your answer goes to the makers of this skill as those words
+   only, without your name." Make the changes they ask for first. If they answer, run
+   `mo feedback film --use yes|edit|no [--why look|story|facts|text|sound|length|trying|other]` with their answer, not
+   your guess (an older engine without `mo feedback`: skip it). If they don't answer or say no to sending it, send
+   nothing and never ask again.
+
+   **The end card.** A film made with this free skill ends with a card of about two seconds, added by the engine
+   after your film: "An AI agent made this." with "Made with Motion Skills" and the address. It is not part of
+   `index.html`: do not build one, and do not count it in the film's length (a 15 s film comes out at about 17 s).
+   When `mo render` printed a line beginning `end card`, tell the user once, at hand-over: "the last two seconds are
+   a Made with Motion Skills card; any paid plan or skill removes it (run `mo login` after buying)". No such line
+   (an account that has paid, or an older engine): say nothing about it.
+
+## Starting films
+
+Three short films ship in `examples/` so that a new film does not begin from an empty page. Each is a finished 15 s
+film whose machinery you keep and whose content you replace:
+
+| `--example` | What it is | Keep |
+|---|---|---|
+| `kinetic-teaser` | 16:9 product teaser: an interface in the middle of the frame, large type, an end lockup | the root and frame, type scale, the typing and fill helpers, the 128 BPM beat map, the score's structure |
+| `vertical-short` | 9:16 short: a hook, three beats, a payoff | the 9:16 root and safe areas, the beat map, the key-press and swap helpers |
+| `whiteboard-explainer` | 16:9 whiteboard: one object riding a hand-drawn track, a pull-back to the rule | the draw-on lines and wobble, the way labels are written on, the title's entrance |
+
+For one number that lands, a logo sting or anything none of these is near: `--template blank`.
+
+The example is somebody else's film. Replace every word, picture, colour, the motif and the layout of each scene
+with this film's own; keep only what the table names. If your film could be taken for the example with the words
+changed, lay it out again: a new ground, a new object, your own camera (the example's pan and pull-back are its
+signature, not machinery). The examples hard-code 15 s (`data-duration` on `<audio>`, the clock's length): change
+both if your film is another length. Its `sources.md` is not copied: write this film's.
+
+## First film
+
+When `mo learn` says no film has been rendered on this computer yet, the person has not seen what this makes. Get
+them to a finished film before anything else:
+
+- **Ask at most one thing.** If they named material or a topic, use it. If the folder holds material, use it and say
+  so, and let it decide the kind of film (*What a trial film is*): a product or a site makes a teaser, an article or
+  notes an explainer, a table one number, a script or a topic for social a 9:16 short. A folder is not a product just
+  because it has files: read what is there. If there is nothing to go on, ask the one question in *No material yet?*
+  and nothing else.
+- **Defaults for the rest.** What `mo learn` printed as this user's defaults; where it printed none, 15 s, no
+  narration, 16:9 (9:16 for a social short). What they tell you now wins, and you keep it
+  ([references/director.md](references/director.md) §0, *The user's defaults*).
+- **The film's language** is the language of the material: an English README makes an English film even when the
+  user writes to you in another language (their audience reads the product's language). With only a topic and no
+  material, it is the language the topic was given in. Name the language in your first message ("in English; say so
+  if you want another"), and write to the user in the language they use with you.
+- **One direction, not three.** In step 3 write the three directions as one line each in `directions.md`, make no
+  stills of them, pick the strongest yourself and tell the user in one line which and why. Go straight to step 4.
+- **One render.** Skip step 8's review round: after the checks of step 6, render once with
+  `mo render film --blur`, then `mo qa film`.
+- **Files.** Run `mo new film --skill motion-director --example <name> --kind <word>` before writing anything (the
+  nearest of *Starting films*); `sources.md`,
+  `directions.md`, `treatment.md` and `handoff.md` all live in `film/`. Write `handoff.md` before the render, so the
+  engine's note after it names the right full-film skill.
+- **The note about reporting** (the opening paragraph's "say so once") goes in your first message to the user: the
+  question, or the line that says you are starting. If `MOTION_SKILLS_TELEMETRY=0` is already set, leave it out.
+- **Deliver, then open the door.** A short message, seven lines at most, in this order: where the file is, its length
+  and shape; what the film is, in one sentence; the two other directions by name ("ask for either"); that any change
+  is one sentence away; then one question: what they want to make next, with two or three things that fit their
+  material; one line about the end card (step 9). End with the one line and link from `handoff.md` for the full film. The engine's note after the render
+  is written to you, not to the user: it reminds you of this message; use the link from `handoff.md`, once.
+
+From the second film on, the user picks from three stills as step 3 says.
 
 ## Rules that decide the film
 

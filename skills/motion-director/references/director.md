@@ -18,6 +18,16 @@ the house style. With no house style and a user who will make more than one film
 init`): a short interview — who and for whom, colours as typed hex codes, fonts, three to five frames they like, one
 thing their films must never do — and ASK ME wherever the answer is blank. After charlie947's brand-intake (MIT).
 
+**The user's defaults.** `mo learn` also prints what this user chose before for five things every film needs: shape,
+length, language, narration, captions. Use them without asking and name them in your first message ("9:16 and
+Spanish, as before; say so if not"): an "always" is a rule until they change it, a "last time" is where you start,
+and what they ask for now wins. When the user chooses one of the five in this conversation, keep it at once:
+`mo prefer key=value --said "<their words>"` (`--always` only if they said it is for every film; `--here` when it
+belongs to this folder's brand or channel), and tell them once that it is now their default. Never keep something
+you chose for them. Captions "yes" means a muted viewer misses nothing: everything said is also on screen as text
+they can read, and with no narration the film's own lines are set at caption size. (An engine that does not know
+`mo prefer` is older: skip this.)
+
 ## 1. Read the product before asking anything
 
 Look at what the user gave you and what you can open yourself: the website, App Store page, README,
@@ -170,8 +180,8 @@ Before writing the full film, produce:
 1. **The rhythm sheet, then the beat map.** Choose the route and draw the energy curve first
    ([rhythm.md](rhythm.md) §1–2, §7): energy per stretch, events per bar, where the burst is (usually
    30–60 %), where the hero moment is, and whether a stop earns its place. Then pick a tempo from the personality (§3) and lay the film on bars. One row
-   per event: `bar.beat | time | what happens | language move | sound`. Something lands on most beats;
-   holds are planned, not leftover. Put the hero moment on the strongest musical point (the drop,
+   per event: `bar.beat | time | what happens | language move | sound`. The events that matter land on a
+   beat; holds are planned, not leftover, and about half the film is held. Put the hero moment on the strongest musical point (the drop,
    the first downbeat after a build). See [library/formats.md](library/formats.md) for the skeleton
    of each format.
 2. **Four stills** at the moments that carry the film: the hook frame, the hero moment, the densest
@@ -182,6 +192,12 @@ Before writing the full film, produce:
    shot N to N+1 (`send button → orange wok → lime flood → bubble`). Any link you cannot name is a
    cut; keep it only if the cut is the point. A film whose scenes replace each other with nothing
    carried across reads as slides, however smooth each scene is.
+
+4. **The shot table**, for any film that shows a product or an interface ([craft.md](craft.md), A product on
+   screen): one row a scene with the subject and its share of the frame, the smallest text the viewer must read
+   in px, what the camera does, what carries in from the scene before, and what is new. Change every row that
+   reads "whole window", text under 32 px, "static" three times running or "fade" before writing any code, and
+   check the same five things on the first sheet.
 
 Show these to the user before building the full film when the film is longer than ~15 s or the
 user is picky about taste. For a short sting you may build straight through, but still write them.
@@ -226,7 +242,8 @@ the account. Defaults, not laws: break one when the direction calls for it and s
    feel tech and cool are hybrid: a continuous spine broken open by montage bursts at the turn and
    the peak ([rhythm.md](rhythm.md)). Whatever the route, every cut is motivated: carried or on the beat.
 3. **Something lands on the beat, and the energy has a shape** when there is music: pick a tempo,
-   most beats carry an event, the hook lands within 3 s, one stretch bursts into cuts on the beat,
+   the events that matter land on a beat (in 161 published product films about one move in four did, and half
+   the running time was held still: do not fill every beat), the hook lands within 3 s, one stretch bursts into cuts on the beat,
    and the biggest reveal sits on the strongest musical point. A silence slammed back on a cut is
    a signature move to use on purpose, not a requirement. A film at the same
    energy from start to end is boring however good each frame is; `mo sound` prints the energy of
