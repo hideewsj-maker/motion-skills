@@ -22,7 +22,13 @@
 npx motion-skills doctor
 ```
 
-**2. Install the skill.** Copy `skills/motion-director` into your agent's skills folder:
+**2. Install the skill.** One command, for Claude Code, Codex, Cursor, Gemini CLI and other agents that read skills:
+
+```sh
+npx skills add hideewsj-maker/motion-skills
+```
+
+Or copy `skills/motion-director` into your agent's skills folder by hand:
 
 | Agent | Folder |
 |---|---|
@@ -116,10 +122,12 @@ The skill builds with the [`motion-skills`](https://www.npmjs.com/package/motion
 
 ## Security and privacy
 
+Who makes Motion Skills, and what a skill does on your computer, in one page: [About Motion Skills](https://claude-motion.com/about).
+
 - **Nothing is uploaded.** The agent writes the film as files in your project folder, and the engine renders them in the Chrome already on your machine. There is no cloud render, no video model and no API key.
 - **What you install is readable.** The skill is the Markdown in [`skills/motion-director`](skills/motion-director): a `SKILL.md` and its references, no binaries and no install scripts. The engine is the [`motion-skills`](https://www.npmjs.com/package/motion-skills) package on npm, MIT licensed, plain JavaScript you can read in `node_modules`.
 - **No account for this route.** Copying the skill folder from this repository needs no sign-in.
-- **Telemetry, and how to turn it off.** When a render finishes, the engine sends claude-motion.com five things: the skill's name, the step, whether it worked (on failure one word such as `ffmpeg` or `disk`), the engine's version, and a random number made for that project so a retried film is not counted twice. It never sends a file, a path, your text or any of the film. Set `MOTION_SKILLS_TELEMETRY=0` to send nothing.
+- **Telemetry, and how to turn it off.** When a setup check or a render finishes, the engine sends claude-motion.com one short signal: the skill's name, the step, whether it worked (on failure one word such as `ffmpeg` or `disk`, and which part from a fixed list), the engine's version, and a random number made for that project so a retried film is not counted twice. A finished render also says the film's kind (one word from a fixed list), its shape and its length in seconds; with Motion Director, which film of that computer it is and how many days after the first. It never sends a file, a path, your text or any of the film. Set `MOTION_SKILLS_TELEMETRY=0` to send nothing. Full details: [privacy policy](https://claude-motion.com/privacy).
 - **Network use.** `npx` downloads the engine from npm the first time, and `mo fonts add` downloads the fonts a film uses into the project folder. Your material is read where it is.
 - **Found a problem?** Open an issue here or write to hi@claude-motion.com.
 
