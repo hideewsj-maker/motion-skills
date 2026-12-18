@@ -154,8 +154,10 @@ them to a finished film before anything else:
   user writes to you in another language (their audience reads the product's language). With only a topic and no
   material, it is the language the topic was given in. Name the language in your first message ("in English; say so
   if you want another"), and write to the user in the language they use with you.
-- **One direction, not three.** In step 3 write the three directions as one line each in `directions.md`, make no
-  stills of them, pick the strongest yourself and tell the user in one line which and why. Go straight to step 4.
+- **Three stills, no wait.** Step 3 as written: the three directions in `directions.md` and one still each (they
+  take seconds, and seeing them is what this page promises). Do not wait for a pick: in one message show the three
+  stills with their one-line pitches, say which you are building and why in one line, and that "B" or "C" switches.
+  Then go straight to step 4.
 - **One render.** Skip step 8's review round: after the checks of step 6, render once with
   `mo render film --blur`, then `mo qa film`.
 - **Files.** Run `mo new film --skill motion-director --example <name> --kind <word>` before writing anything (the
@@ -170,7 +172,7 @@ them to a finished film before anything else:
   material; one line about the end card (step 9). End with the one line and link from `handoff.md` for the full film. The engine's note after the render
   is written to you, not to the user: it reminds you of this message; use the link from `handoff.md`, once.
 
-From the second film on, the user picks from three stills as step 3 says.
+From the second film on, the user picks from the three stills before you build, as step 3 says.
 
 ## Rules that decide the film
 
@@ -181,8 +183,9 @@ From the second film on, the user picks from three stills as step 3 says.
   amount or metric never is. Data is drawn to scale, with its source on screen.
 - **Start moving, name it by 2 s.** Frame one already shows something whole; the subject's name or question is
   readable by 2 s.
-- **Readable where it plays.** On 1920×1080 watched on a phone, nothing the viewer must read under 32 px (24 px for a
-  source line); on 9:16, 40 px. Text on a solid ground.
+- **Readable where it plays.** On 1920×1080 watched on a phone, nothing the viewer must read under 43 px, 4 % of the
+  frame's short side, on 16:9 and 9:16 alike (a source line or credit 22 px, marked `data-small-print`): the floor
+  `mo check` measures. Text on a solid ground.
 - **No dead air, no ghosts.** Changing numbers and labels are swapped or slid, never crossfaded. The end holds about
   2 s after its last element lands.
 - **Sound is half of it.** The point and the biggest sound land on the same frame.

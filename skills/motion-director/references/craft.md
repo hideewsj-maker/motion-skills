@@ -103,7 +103,7 @@ headline, no name, no ending; headline, screen, headline, screen.
   second or two to say where we are, then the film goes back in. Three sizes in a steady rhythm work well: one
   control filling the frame, the whole window, a wall of results.
 - **Rebuild at film weight.** A rebuilt interface keeps the product's words, order, colours and shapes, and is drawn
-  for the film: text the viewer must read at 32 px or more on a 1080-high frame (40 on a tall one), the product's
+  for the film: text the viewer must read at 43 px or more on a 1080 frame, wide or tall (4 % of the short side, the floor `mo check` measures), the product's
   pale greys darkened until they pass 4.5:1, hairlines thickened to be seen, chrome that plays no part left out
   (not faded: a faded panel is still clutter). Say in `sources.md` that it is redrawn. When the user says the screen
   must stay exactly as it is, magnify the whole thing instead and change nothing in it.
@@ -140,13 +140,13 @@ half a second, and only one move in four starts on a beat. Move to bring somethi
 Before building, write the film's shots as a table in the treatment, one row a scene, and check each row against
 the above: the subject and its share of the frame · the smallest text the viewer must read, in px · what the camera
 does · what carries in from the scene before · what is new for the viewer. A row with "whole window", text under
-32 px, "static" three times running, or "fade" between two scenes is a row to change before any code. After the
+43 px, "static" three times running, or "fade" between two scenes is a row to change before any code. After the
 first sheet, check the same five things on the pictures.
 
 ## Read text and texture
 
 At any moment one line is meant to be read: the claim, the result, the name of the part in play. It is set at the
-theme's `--read` size or larger, 40 px on a wide or square frame and 48 on a tall one, and never under 32 / 40.
+theme's `--read` size or larger, 44 px on a wide or square frame and 48 on a tall one, and never under 43 (4 % of the short side, what `mo check` measures).
 Everything else in an interface is texture: menus, rows, labels, timestamps can be 4–14 px, and that is fine, because
 nobody is asked to read them. The studied studio films do exactly this: the interface is almost never whole, its
 small text is texture, and each frame has one readable line. The weak ones make every word half-readable, so nothing

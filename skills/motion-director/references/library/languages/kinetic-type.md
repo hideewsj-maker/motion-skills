@@ -14,7 +14,7 @@ works (words describing a mechanism are weaker than showing it).
 ## Signature
 
 1. One idea per beat or two; never a paragraph.
-2. Scale contrast: a 300–400 px headline word against 28–40 px labels.
+2. Scale contrast: a 300–400 px headline word against 44–48 px labels (43 px is the `mo check` floor).
 3. A heavy grotesk or condensed display face (or the brand's) + an italic serif or mono for contrast.
 4. Variable-font axes animated (weight 300→900, width 75→125) on the beat.
 5. Pill highlight behind the key phrase; a word swapped inside a sentence ("Not just ___").

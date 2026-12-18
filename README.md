@@ -12,7 +12,7 @@
   <br><sub>Made by Motion Director from the sample <code>examples/CHANGELOG.md</code> (a made-up app). The real film has its own score.</sub>
 </p>
 
-**In this README:** [Quick start](#quick-start) · [Three runs, start to finish](#three-runs-start-to-finish) · [What it makes](#what-motion-director-makes) · [How it compares](#how-it-compares) · [Security and privacy](#security-and-privacy)
+**In this README:** [Quick start](#quick-start) · [Three runs, start to finish](#three-runs-start-to-finish) · [What it makes](#what-motion-director-makes) · [Which skill for which video](#which-skill-for-which-video) · [How it compares](#how-it-compares) · [Security and privacy](#security-and-privacy) · [Who makes this](#who-makes-this)
 
 ## Quick start
 
@@ -88,19 +88,49 @@ One 10–20 second film of whatever you bring:
 | An idea, notes, an article | One idea explained, with the thing itself moving |
 | A script or a hook | A vertical 9:16 hook for TikTok, Reels or Shorts |
 
-## Full films
+## Which skill for which video
 
-Motion Director is deliberately short. Each kind of film has its own full-film skill. It picks up the same project and makes the whole film at the length that type needs (from a few-second logo sting to a two-minute lesson), with that type's structure and styles built in. These skills are paid: **$4.90 each, once**, or all of them for $9.90 a month. Browse them at **[claude-motion.com/skills](https://claude-motion.com/skills)**.
+Motion Director makes one 10–20 second film, free. For a whole film of one kind, each kind has its own full-film skill. They pick up the same project, and each has its kind's structure, length and styles built in. They run in the same agents and render on your computer the same way.
+
+| You have, and want | Skill |
+|---|---|
+| A README, changelog or site, and a 30–60 second launch film | [Launch Video](https://claude-motion.com/directors/launch-director) |
+| A web app, and a walkthrough of the steps a new user needs, shown in its real UI | [Walkthrough Video](https://claude-motion.com/directors/walkthrough-director) |
+| A recording of yourself talking: pauses cut, captions, motion graphics on your own words, then a CapCut / 剪映 draft | [Talking-head Video](https://claude-motion.com/directors/talking-head-director) |
+| A script or an idea, and a 9:16 short for TikTok, Reels or Shorts with a hook in the first second | [Vertical Short](https://claude-motion.com/directors/shorts-director) |
+| A product explanation or notes, and a narrated explainer (no avatar, no stock footage) | [Explainer Video](https://claude-motion.com/directors/explainer-director) |
+| The same, drawn stroke by stroke in chalk, crayon or pen | [Hand-Drawn Explainer](https://claude-motion.com/directors/hand-drawn-director) |
+| A cartoon sitcom episode, with a cast that stays on model and their voices | [Cartoon Sitcom](https://claude-motion.com/directors/sitcom-director) |
+| A brand, and its stings, openers and end cards | [Brand Intro](https://claude-motion.com/directors/brand-director) |
+| Numbers or a spreadsheet, and the story in them drawn to scale | [Data Video](https://claude-motion.com/directors/data-director) |
+| A song, and a lyric video timed to it | [Lyric Video](https://claude-motion.com/directors/lyric-director) |
+| Your profile and posts, and a creator intro | [Creator Intro](https://claude-motion.com/directors/intro-director) |
+| A floor plan, and a walkthrough of the rooms | [Floor Plan Walkthrough](https://claude-motion.com/directors/floorplan-director) |
+
+All full-film skills, by scene:
 
 | Scene | Full-film skills |
 |---|---|
 | Launch | [Launch Video](https://claude-motion.com/directors/launch-director) · [Walkthrough](https://claude-motion.com/directors/walkthrough-director) · [Comparison](https://claude-motion.com/directors/comparison-director) · [Brand Intro](https://claude-motion.com/directors/brand-director) · [Event Promo](https://claude-motion.com/directors/event-director) · [App Store Preview](https://claude-motion.com/directors/app-preview-director) |
-| Social | [Vertical Short](https://claude-motion.com/directors/shorts-director) · [Talking-head Video](https://claude-motion.com/directors/talking-head-director) · [Titles & Transitions](https://claude-motion.com/directors/titles-director) · [Social Card](https://claude-motion.com/directors/card-director) |
+| Social | [Vertical Short](https://claude-motion.com/directors/shorts-director) · [Talking-head Video](https://claude-motion.com/directors/talking-head-director) · [Titles & Transitions](https://claude-motion.com/directors/titles-director) · [Social Card](https://claude-motion.com/directors/card-director) · [Creator Intro](https://claude-motion.com/directors/intro-director) · [Lyric Video](https://claude-motion.com/directors/lyric-director) · [Cartoon Sitcom](https://claude-motion.com/directors/sitcom-director) |
 | Reports | [Data Video](https://claude-motion.com/directors/data-director) · [Team Update](https://claude-motion.com/directors/update-director) · [Narrated Deck](https://claude-motion.com/directors/deck-director) · [Investor Update](https://claude-motion.com/directors/investor-director) · [Session Replay](https://claude-motion.com/directors/replay-director) |
-| Teach | [Explainer](https://claude-motion.com/directors/explainer-director) · [Lesson](https://claude-motion.com/directors/lesson-director) · [Research Paper](https://claude-motion.com/directors/paper-director) · [Timeline](https://claude-motion.com/directors/timeline-director) · [Math Explainer](https://claude-motion.com/directors/math-director) |
+| Teach | [Explainer](https://claude-motion.com/directors/explainer-director) · [Hand-Drawn Explainer](https://claude-motion.com/directors/hand-drawn-director) · [Lesson](https://claude-motion.com/directors/lesson-director) · [Research Paper](https://claude-motion.com/directors/paper-director) · [Timeline](https://claude-motion.com/directors/timeline-director) · [Math Explainer](https://claude-motion.com/directors/math-director) |
 | Personal | [Year in Review](https://claude-motion.com/directors/year-director) · [Travel Map](https://claude-motion.com/directors/trip-director) · [Video Invitation](https://claude-motion.com/directors/invitation-director) |
-| Commerce | [Product Video](https://claude-motion.com/directors/product-director) · [Drop & Sale Promo](https://claude-motion.com/directors/drop-director) |
+| Commerce | [Product Video](https://claude-motion.com/directors/product-director) · [Drop & Sale Promo](https://claude-motion.com/directors/drop-director) · [Floor Plan Walkthrough](https://claude-motion.com/directors/floorplan-director) |
 | Evidence | [News Short](https://claude-motion.com/directors/news-director) · [Investigation Film](https://claude-motion.com/directors/investigation-director) |
+
+### What they cost
+
+Prices as of 2026-12-18, from [claude-motion.com/pricing](https://claude-motion.com/pricing):
+
+| | One skill, once | All skills, monthly | Yearly | Lifetime | Pay with |
+|---|---|---|---|---|---|
+| Everywhere | $4.90 | $9.90 | $79 | $169 | Card, PayPal |
+| India | ₹199 | ₹399 | ₹2,999 | ₹5,999 | UPI, card |
+| Brazil | R$ 19,90 | R$ 39,90 | R$ 299 | R$ 599 | Pix (plus 3.5% IOF), card |
+| Indonesia | Rp 39.000 | Rp 79.000 | Rp 599.000 | Rp 1.199.000 | Card, Apple Pay, Google Pay |
+
+A skill you buy once is yours to keep, with its updates. Each skill page has sample films and a free first try with Motion Director. Digital goods are not refundable; see the [terms](https://claude-motion.com/terms).
 
 ## How it compares
 
@@ -130,6 +160,10 @@ Who makes Motion Skills, and what a skill does on your computer, in one page: [A
 - **Telemetry, and how to turn it off.** When a setup check or a render finishes, the engine sends claude-motion.com one short signal: the skill's name, the step, whether it worked (on failure one word such as `ffmpeg` or `disk`, and which part from a fixed list), the engine's version, and a random number made for that project so a retried film is not counted twice. A finished render also says the film's kind (one word from a fixed list), its shape and its length in seconds; with Motion Director, which film of that computer it is and how many days after the first. It never sends a file, a path, your text or any of the film. Set `MOTION_SKILLS_TELEMETRY=0` to send nothing. Full details: [privacy policy](https://claude-motion.com/privacy).
 - **Network use.** `npx` downloads the engine from npm the first time, and `mo fonts add` downloads the fonts a film uses into the project folder. Your material is read where it is.
 - **Found a problem?** Open an issue here or write to hi@claude-motion.com.
+
+## Who makes this
+
+Motion Skills is made by the **Motion Skills Team**, an independent team that is not affiliated with Anthropic. We build the skills, the [`motion-skills`](https://www.npmjs.com/package/motion-skills) engine and [claude-motion.com](https://claude-motion.com). More in [About Motion Skills](https://claude-motion.com/about). Write to **hi@claude-motion.com**, or open an issue here. Changes to this repository are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

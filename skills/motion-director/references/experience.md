@@ -80,7 +80,7 @@ Older project-specific notes (3D city film, web-product promo) are kept by the m
 ## 2026-10-09 | Data explainer, made cold from the skill alone
 
 - Finding: an agent that had only read SKILL.md built a 21 s compound-interest film in about 15 min (dark, glowing curves, one hero object carried across scenes) and handled three frame comments end to end: 2 min, 2 min and 37 s. It used `mo set` for the text change and pointed out the precise figure on its own (14.2万 vs 14万).
-- Do: put every number a user might question into variables and recompute everything visible from them, so an edit can never leave a stale label. Use a real typeface with weight contrast; start the first pass with the axis labels at phone-readable size (≥ 32 px at 1080p), since "the chart is too small" was the first comment.
+- Do: put every number a user might question into variables and recompute everything visible from them, so an edit can never leave a stale label. Use a real typeface with weight contrast; start the first pass with the axis labels at phone-readable size (≥ 43 px at 1080p, the `mo check` floor), since "the chart is too small" was the first comment.
 - Do: when a comment's spot shows nothing obvious, run `mo look <id>`, state the reading you chose in the note and ask the user to click again if it was the other thing. Users accept this; a guess without saying so does not work.
 - Evidence: blind trial, scratchpad project `compound`; studio inbox log with timings.
 - Confidence: one trial, one topic. Repeat on other genres before generalising.

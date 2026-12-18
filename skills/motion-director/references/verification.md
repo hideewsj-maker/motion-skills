@@ -189,8 +189,8 @@ platform's own page when a limit matters, and never state one from memory.
 
 1. `mo fork <film> <film>-<place> --size <w>x<h>` copies the project into the new frame and leaves the re-layout as a
    comment in the new project's inbox. The first project and its renders are not touched.
-2. Lay it out again for that frame: the subject as large as the frame allows, text sizes checked again (what was
-   32 px on a wide frame is rarely enough on a tall one), nothing important in the bands above. A wide chart or
+2. Lay it out again for that frame: the subject as large as the frame allows, text sizes checked again (the floor is 43 px on both, but a line
+   that fit a wide frame often wraps or shrinks on a tall one), nothing important in the bands above. A wide chart or
    screen is cut to its point or stacked, not shrunk to fit.
 3. **A shorter version** keeps whole beats: the hook, the one strongest proof, the end. Cut on the music's bars and
    score it again for the new length (`mo sound`); never speed the film up, and never fade out mid-phrase. Narration

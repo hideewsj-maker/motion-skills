@@ -26,7 +26,7 @@ points on `MO.spring(0.1)`. Give each chart ≥ 2 s of readable hold after it co
 ## Look
 
 The brand's chart palette, or a neutral base + one accent for the hero series; gridlines at 10–15 %
-contrast; axis labels ≥ 32 px at 1080p (phone-readable).
+contrast; axis labels ≥ 43 px at 1080p (phone-readable; 4 % of the short side, what `mo check` measures).
 
 ## Sound
 

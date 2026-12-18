@@ -196,7 +196,7 @@ Before writing the full film, produce:
 4. **The shot table**, for any film that shows a product or an interface ([craft.md](craft.md), A product on
    screen): one row a scene with the subject and its share of the frame, the smallest text the viewer must read
    in px, what the camera does, what carries in from the scene before, and what is new. Change every row that
-   reads "whole window", text under 32 px, "static" three times running or "fade" before writing any code, and
+   reads "whole window", text under 43 px, "static" three times running or "fade" before writing any code, and
    check the same five things on the first sheet.
 
 Show these to the user before building the full film when the film is longer than ~15 s or the
